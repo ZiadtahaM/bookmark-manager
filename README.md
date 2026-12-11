@@ -1,42 +1,25 @@
-# Bookmark Manager: Web Resource Bookmarking Utility
+# Marks — a local bookmark shelf
 
+**Live:** https://ziadtaham.github.io/bookmark-manager/
 
-## Visual Preview
+A bookmark manager that keeps everything in the browser. No account, no server, no sync.
 
-<div align="center">
-  <img src="docs/images/preview.png" alt="Web Resource & Bookmark Manager Interface Preview" width="100%" style="border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.15);" />
-</div>
+## What it does
 
+- **Add** a link with an optional title and up to five tags. Bare domains are normalised to `https://`.
+- **Search** titles, links and tags; press `/` anywhere to jump to the search box.
+- **Filter** by tag from the shelf sidebar, with counts.
+- **Sort** by newest or A–Z.
+- **Delete** with an undo action in the toast.
+- **Export / import** the whole shelf as JSON.
+- Six starter links (MDN, Can I use, web.dev and others) are seeded on first run so the page is not empty.
 
-Responsive client-side web application for organizing, validating, and managing frequently accessed web resources with browser local persistence.
+## Storage
 
-```mermaid
-graph TD
-    Client[Web Browser] --> UI[Bookmark Manager UI]
-    UI --> Validator[URL Pattern & Protocol Validator]
-    Validator -->|Valid| Storage[(Browser LocalStorage Engine)]
-    Validator -->|Invalid| Alert[Validation Error Feedback]
-    Storage --> Table[Saved Resources Table]
-    Table --> Launch[External Resource Launch]
-    Table --> Delete[Record Deletion]
-```
+Everything is stored in `localStorage` under this site's origin. Clearing site data clears the shelf, which is why export exists.
 
-## Features
+## Run locally
 
-- **Protocol Validation**: Enforces valid URL patterns (`http://`, `https://`) before storing links.
-- **Client Persistence**: Uses browser LocalStorage to maintain bookmark collections across sessions.
-- **Responsive Table**: Mobile-friendly presentation of site names, URLs, and action controls.
+Open `index.html`, or `npx serve .`.
 
-## Technology Stack
-
-- **Markup**: HTML5
-- **Styling**: Custom CSS3 & Bootstrap
-- **Scripting**: Vanilla JavaScript (ES6)
-
-## Local Execution
-
-Open `index.html` directly in any web browser, or serve locally:
-
-```bash
-npx serve .
-```
+Plain HTML, CSS and JavaScript. No build step, no dependencies.

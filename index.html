@@ -1,100 +1,79 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="UTF-8" />
-    <title>Bookmark</title>
-    <!-- ===== favicon ===== -->
-    <link rel="icon" href="./images/bookmark.png" />
-    <!-- ===== Font Awesome Icon Library ===== -->
-    <link rel="stylesheet" href="./css/all.min.css" />
-    <!-- ===== Bootstrap Framework ===== -->
-    <link rel="stylesheet" href="./css/bootstrap.min.css" />
-    <!-- ===== Main Style sheet ===== -->
-    <link rel="stylesheet" href="./css/style.css" />
-  </head>
-  <body>
-    <main class="interface py-5 position-relative">
-      <div
-        class="container d-flex flex-column justify-content-center align-items-center"
-      >
-        <h1 class="py-2 position-relative">Bookmarker</h1>
-        <div
-          class="bookmark-body w-100 p-3 py-4 mt-5 d-flex flex-column justify-content-center align-items-center gap-4"
-        >
-          <h2>
-            <i class="fa-solid fa-bookmark"></i>
-            Bookmark your favorite sites
-            <i class="fa-solid fa-bookmark"></i>
-          </h2>
-          <div
-            class="websiten w-100 d-flex flex-column justify-content-center"
-          >
-            <label for="bookmarkName" class="pb-2 fw-semibold">
-              <i class="fa-solid fa-book-bookmark pe-2"></i>
-              Site Name</label
-            >
-            <input
-              type="text"
-              placeholder="Bookmark Name"
-              class="form-control"
-              id="bookmarkName"
-            />
-          </div>
-          <div class="site-url w-100 d-flex flex-column justify-content-center">
-            <label for="bookmarkURL" class="pb-2 fw-semibold">
-              <i class="fa-solid fa-link pe-2"></i>Site URL</label
-            >
-            <input
-              type="url"
-              placeholder="Website URL"
-              class="form-control"
-              id="bookmarkURL"
-            />
-          </div>
-          <button class="btn btn-submit px-5" id="submitBtn">Submit</button>
-        </div>
-        <table class="table mt-4 text-center bg-light">
-          <thead>
-            <th class="text-capitalize">index</th>
-            <th class="text-capitalize">Website Name</th>
-            <th class="text-capitalize">Visit</th>
-            <th class="text-capitalize">Delete</th>
-          </thead>
-          <tbody id="tableContent"></tbody>
-        </table>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Marks — a local bookmark shelf</title>
+<meta name="description" content="A bookmark manager that keeps everything in your browser: add, tag, search, import and export links. No account, no server." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="./css/app.css" />
+</head>
+<body>
+<div class="page">
+
+  <header class="top">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"></span>
+      <div>
+        <h1>Marks</h1>
+        <p>Everything stays in this browser. No account, no server.</p>
       </div>
-      <div
-        class="information position-absolute start-0 top-0 w-100 h-100 d-flex justify-content-center align-items-center d-none"
-      >
-        <div class="contnt bg-white p-4 rounded-2 shadow-lg">
-          <header
-            class="titl w-100 d-flex justify-content-between align-items-center mb-4"
-          >
-            <div class="circ d-flex">
-              <span class="rounded-circle me-2"></span>
-              <span class="rounded-circle me-2"></span>
-              <span class="rounded-circle me-2"></span>
-            </div>
-            <button class="btn border-0" id="closeBtn">
-              <i class="fa-solid fa-xmark close fs-3"></i>
-            </button>
-          </header>
-          <p class="m-0 pb-2">
-            Site Name or Url is not valid, Please follow the rules below :
-          </p>
-          <ol class="rul list-unstyled m-0">
-            <li>
-              <i class="fa-regular fa-circle-right p-2"></i>Site name must
-              contain at least 3 characters
-            </li>
-            <li>
-              <i class="fa-regular fa-circle-right p-2"></i>Site URL must be a
-              valid one
-            </li>
-          </ol>
+    </div>
+    <div class="tools">
+      <button id="export" class="btn ghost" type="button">Export JSON</button>
+      <label class="btn ghost" for="import">Import JSON</label>
+      <input id="import" type="file" accept="application/json" hidden />
+    </div>
+  </header>
+
+  <form id="add" class="add card">
+    <div class="field url">
+      <label for="url">Link</label>
+      <input id="url" name="url" type="text" placeholder="https://developer.mozilla.org/" autocomplete="off" required />
+    </div>
+    <div class="field title">
+      <label for="title">Title <span>optional</span></label>
+      <input id="title" name="title" type="text" placeholder="Defaults to the site name" autocomplete="off" />
+    </div>
+    <div class="field tags">
+      <label for="tags">Tags <span>comma separated</span></label>
+      <input id="tags" name="tags" type="text" placeholder="docs, css" autocomplete="off" />
+    </div>
+    <button class="btn primary" type="submit">Add mark</button>
+  </form>
+  <p class="error" id="error" role="alert" hidden></p>
+
+  <div class="layout">
+    <aside class="side card">
+      <div class="side-head">
+        <h2>Shelf</h2>
+        <span class="count" id="total">0</span>
+      </div>
+      <nav id="taglist" class="tags"></nav>
+    </aside>
+
+    <main class="main">
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Search titles, links and tags  (press /)" aria-label="Search marks" />
+        <div class="sort" role="group" aria-label="Sort">
+          <button type="button" data-sort="new" class="on">Newest</button>
+          <button type="button" data-sort="az">A–Z</button>
         </div>
       </div>
+      <ul id="list" class="list"></ul>
+      <div id="empty" class="empty" hidden></div>
     </main>
-    <script src="js/indexx.js"></script>
-  </body>
+  </div>
+
+  <footer class="foot">
+    <span>Marks saves to <code>localStorage</code> under this site's origin. Clearing site data clears the shelf, so export if it matters.</span>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="./js/app.js"></script>
+</body>
 </html>
